@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Kroska Tools – Offline-fähige Werkzeug-Sammlung für Werkstatt, Hof und Baustelle">
+  <meta name="theme-color" content="#14171a" id="meta-theme-color">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kroska Tools">
+  <title>Kroska Tools</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop / iPad Querformat: Schlanke Sidebar -->
+    <aside class="sidebar no-print" aria-label="Hauptnavigation">
+      <div class="sidebar-brand">
+        <div class="brand-badge" aria-hidden="true">KT</div>
+        <div class="brand-text">
+          <span class="brand-title">Kroska Tools</span>
+          <span class="brand-sub">Werkstatt · Hof · Bau</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <span class="sidebar-version" id="sidebar-version">v1.0.0</span>
+        <span class="offline-dot" id="sidebar-offline-indicator" title="Offline-Status"></span>
+      </div>
+    </aside>
+
+    <!-- Hauptbereich -->
+    <div class="app-main">
+      <header class="app-header no-print">
+        <div class="header-left">
+          <button
+            type="button"
+            class="icon-btn back-btn hidden"
+            id="header-back-btn"
+            aria-label="Zurück zur Übersicht"
+            title="Zurück zur Übersicht"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <div class="header-title-wrap">
+            <h1 class="header-title" id="header-title">Kroska Tools</h1>
+            <p class="header-subtitle" id="header-subtitle">Werkstatt, Hof &amp; Baustelle</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-btn theme-toggle-btn"
+            id="theme-toggle-btn"
+            aria-label="Farbschema umschalten"
+            title="Hell-/Dunkelmodus umschalten"
+          >
+            <span id="theme-toggle-icon" aria-hidden="true"></span>
+            <span class="theme-toggle-label" id="theme-toggle-label">Hell</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="view-container" id="view-container" tabindex="-1">
+        <!-- Aktive Ansicht wird per JavaScript gerendert -->
+      </main>
+    </div>
+
+    <!-- Smartphone: Kompakte Bottom-Navigation -->
+    <nav class="bottom-nav no-print" id="bottom-nav" aria-label="Mobile Navigation"></nav>
+  </div>
+
+  <!-- Service-Worker Update-Banner -->
+  <div class="update-banner hidden no-print" id="update-banner" role="alert">
+    <span>Neue Version verfügbar – Aktualisieren</span>
+    <button type="button" class="btn btn-primary btn-sm" id="update-apply-btn">Aktualisieren</button>
+  </div>
+
+  <!-- Globale Toast- & Modal-Container -->
+  <div class="toast-container no-print" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <div class="modal-root no-print" id="modal-root" aria-hidden="true"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
